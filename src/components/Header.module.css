@@ -3,5 +3,18 @@
 .header {
     display: flex;
     justify-content: center;
+    align-items: center;
+    background: var(--gray-800);
+    gap: 1rem;
     padding: 10px;
+}
+
+.logo {
+    width: 2rem;
+    height: 2rem;
+}
+
+.title {
+    color: var(--white);
+    font-size: 1.10rem;
 }
