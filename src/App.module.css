@@ -8,6 +8,16 @@
   align-items: flex-start;
 }
 
+@media (max-width: 650px) {
+  html {
+    font-size: 87.75%;
+  }
+
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
 .add {
   display: flex;
   gap: 10px;

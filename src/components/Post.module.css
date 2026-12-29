@@ -90,6 +90,18 @@
     border: 0;
     border-radius: 8px;
     font-weight: bold;
-    cursor: pointer;
+    cursor: not-allowed;
     transition: background-color 0.2s;
+
+}
+
+.noComments {
+    padding: 1.5rem;
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--gray-400);
+    background: var(--gray-800);
+    border-radius: 8px;
+    border: 1px dashed var(--gray-700);
+    font-size: 0.875rem;
 }

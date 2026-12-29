@@ -4,7 +4,6 @@ import styles from "./Comment.module.css";
 import { useState } from "react";
 
 export function Comment({ content }) {
-  const [isHoverGreen, newIsHoverGreen] = useState(false);
 
   return (
     <div className={styles.coment}>

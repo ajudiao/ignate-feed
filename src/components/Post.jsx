@@ -6,15 +6,33 @@ import { formatDateToNow } from "../utils/formatDateToNow.js";
 import { formatDate } from "../utils/formatDate";
 
 export function Post({ post }) {
-  const [comments, setComments] = useState(["Post muito bacana, hein?!"]);
+  const [comments, setComments] = useState([]);
 
   const [newCommentText, setNewCommentText] = useState("");
 
-  // const formattedPostPublicationDate = new Intl.DateTimeFormat("pt-AO", {
-  //   timeZone: "Africa/Luanda",
-  //   dateStyle: "long",
-  //   timeStyle: "short",
-  // }).format(new Date(post.publishedAt));
+  function handleCreateNewComment(event) {
+    // Previne o comportamento padrão do formulário (recarregar a página).
+    event.preventDefault();
+
+    // event.target retorna o formulário que acionou o evento submit.
+    const form = event.target;
+
+    // form.comment retorna o campo cujo atributo name é "comment".
+    const newCommentText = form.comment.value;
+
+    // Atualiza a lista de comentários mantendo a imutabilidade do estado.
+    setComments([...comments, newCommentText]);
+
+    // Limpa o campo de comentário após a submissão.
+    // form.comment.value = "";
+
+    setNewCommentText("");
+  }
+
+  function handleNewCommentChange() {
+    setNewCommentText(event.target.value);
+    console.log(comments);
+  }
 
   return (
     <article className={styles.post}>
@@ -47,10 +65,15 @@ export function Post({ post }) {
         })}
       </div>
 
-      <form action="" className={styles.comentForm}>
+      <form onSubmit={handleCreateNewComment} className={styles.comentForm}>
         <strong>Deixa o seu Feedback</strong>
 
-        <textarea name="" id="" placeholder="Deixa seu comentário"></textarea>
+        <textarea
+          name="comment"
+          placeholder="Escreva um comentário..."
+          onChange={handleNewCommentChange}
+          value={newCommentText}
+        ></textarea>
 
         <footer>
           <button type="submit">Publicar</button>
@@ -58,9 +81,13 @@ export function Post({ post }) {
       </form>
 
       <div className={styles.comentsList}>
-        {comments.map((coment) => {
-          return <Comment key={coment} content={coment} />;
-        })}
+        {comments.length > 0 ? (
+          comments.map((comment) => <Comment key={comment} content={comment} />)
+        ) : (
+          <p className={styles.noComments}>
+            Ainda não existem comentários. Seja o primeiro a comentar!
+          </p>
+        )}
       </div>
     </article>
   );
