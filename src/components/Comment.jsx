@@ -1,10 +1,10 @@
 import { ThumbsUp, Trash } from "phosphor-react";
 import { Avatar } from "./Avatar";
 import styles from "./Comment.module.css";
-import { useState } from "react";
+import { formatDateToNow } from "../utils/formatDateToNow.js";
+import { formatDate } from "../utils/formatDate";
 
-export function Comment({ content }) {
-
+export function Comment({ content, createdAt }) {
   return (
     <div className={styles.coment}>
       <Avatar
@@ -18,8 +18,11 @@ export function Comment({ content }) {
           <header className={styles.header}>
             <div className={styles.authorAndTime}>
               <strong>André</strong>
-              <time title="04 Jan 2026" dateTime="2026-01-04 14:30:30">
-                Cerca de 1h atrás
+              <time
+                title={formatDate(createdAt)}
+                dateTime={new Date(createdAt).toISOString()}
+              >
+                {formatDateToNow(createdAt)}
               </time>
             </div>
             <button title="Deletar comentário">

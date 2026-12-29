@@ -18,10 +18,16 @@ export function Post({ post }) {
     const form = event.target;
 
     // form.comment retorna o campo cujo atributo name é "comment".
-    const newCommentText = form.comment.value;
+    const content = form.comment.value;
 
-    // Atualiza a lista de comentários mantendo a imutabilidade do estado.
-    setComments([...comments, newCommentText]);
+    setComments([
+      ...comments,
+      {
+        id: crypto.randomUUID(),
+        content,
+        createdAt: new Date().toISOString(),
+      },
+    ]);
 
     // Limpa o campo de comentário após a submissão.
     // form.comment.value = "";
@@ -29,9 +35,8 @@ export function Post({ post }) {
     setNewCommentText("");
   }
 
-  function handleNewCommentChange() {
+  function handleNewCommentChange(event) {
     setNewCommentText(event.target.value);
-    console.log(comments);
   }
 
   return (
@@ -82,7 +87,13 @@ export function Post({ post }) {
 
       <div className={styles.comentsList}>
         {comments.length > 0 ? (
-          comments.map((comment) => <Comment key={comment} content={comment} />)
+          comments.map((comment) => (
+            <Comment
+              key={comment.id}
+              content={comment.content}
+              createdAt={comment.createdAt}
+            />
+          ))
         ) : (
           <p className={styles.noComments}>
             Ainda não existem comentários. Seja o primeiro a comentar!
