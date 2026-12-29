@@ -1,80 +1,95 @@
-.comment {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-top: 2rem;
+.coment {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 2rem;
 }
 
-.comment img {
-    width: calc(3rem + 12px);
-    height: calc(3rem + 12px);
-    border-radius: 8px;
-    border: 4px solid var(--gray-900);
-    outline: 2px solid var(--green-500);
+.coment img {
+  width: calc(3rem + 12px);
+  height: calc(3rem + 12px);
+  border-radius: 8px;
+  border: 4px solid var(--gray-900);
+  outline: 2px solid var(--green-500);
 }
-.comment .commentBox {
-    flex: 1;
+.coment .comentBox {
+  flex: 1;
 }
-.comment .commentBox .commentContent {
-    background: var(--gray-800);
-    padding: 1rem;
-    border-radius: 8px;
-}
-
-.comment .commentBox .commentContent header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
+.coment .comentBox .comentContent {
+  background: var(--gray-800);
+  padding: 1rem;
+  border-radius: 8px;
 }
 
-.comment .commentBox .commentContent strong {
-    display: block;
-    font-size: 0.895rem;
-    color: var(--gray-100);
-}
-.comment .commentBox .commentContent time {
-    font-size: 0.75rem;
-    color: var(--gray-400);
+.coment .comentBox .comentContent header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
 }
 
-.comment .commentBox .commentContent button {
-    background: transparent;
-    border: none;
-    color: var(--gray-400);
-    cursor: pointer;
-    border-radius: 2px;
-    line-height: 0;
+.coment .comentBox .comentContent strong {
+  display: block;
+  font-size: 0.895rem;
+  color: var(--gray-100);
+}
+.coment .comentBox .comentContent time {
+  font-size: 0.75rem;
+  color: var(--gray-400);
 }
 
-.comment .commentBox .commentContent button[type="button"]:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
+.coment .comentBox .comentContent button {
+  background: transparent;
+  border: none;
+  color: var(--gray-400);
+  cursor: pointer;
+  border-radius: 2px;
+  line-height: 0;
 }
 
-.comment .commentBox .commentContent button[type="button"]:not(:disabled):hover {
-    opacity: 0.7;
+.coment .comentBox .comentContent button[type="button"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
-.comment .commentBox .commentContent p {
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--gray-300);
-    margin-top: 0.75rem;
+.coment .comentBox .comentContent button[type="button"]:not(:disabled):hover {
+  opacity: 0.7;
 }
 
+.coment .comentBox .comentContent p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--gray-300);
+  margin-top: 0.75rem;
+}
 
-.comment .commentBox footer {
-    margin-top: 0.5rem;
+.coment .comentBox footer {
+  margin-top: 0.5rem;
 }
-.comment .commentBox footer button {
-    background: transparent;
-    border: none;
-    color: var(--green-500);
-    cursor: pointer;
-    font-size: 0.875rem;
-    font-weight: bold;
+.coment .comentBox footer button {
+  background: transparent;
+  border: none;
+  color: var(--green-500);
+  cursor: pointer;
+  font-size: 0.875rem;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-weight: bold;
 }
-.comment .commentBox footer button:hover {
-    text-decoration: underline;
+.likeContainer {
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.filled {
+  display: none;
+}
+
+.likeContainer:hover .regular {
+  display: none;
+}
+
+.likeContainer:hover .filled {
+  display: block;
 }
